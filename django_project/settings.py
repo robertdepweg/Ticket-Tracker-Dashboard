@@ -31,6 +31,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    "adminlte2_pdq",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -47,6 +48,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "adminlte2_pdq.middleware.AuthMiddleware",
 ]
 
 ROOT_URLCONF = "django_project.urls"
@@ -120,3 +122,9 @@ STATIC_URL = "static/"
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Login / Logout settings
+LOGIN_REDIRECT_URL = "adminlte2_pdq:home"
+
+# Adminlte2 settings
+ADMINLTE2_USE_LOGIN_REQUIRED = True
