@@ -31,6 +31,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    "tickets",
     "adminlte2_pdq",
     "django.contrib.admin",
     "django.contrib.auth",
@@ -136,3 +137,4 @@ ADMINLTE2_LOGO_TEXT_SMALL = "TT"
 ADMINLTE2_INCLUDE_ADMIN_HOME_LINK = True
 ADMINLTE2_INCLUDE_MAIN_NAV_ON_ADMIN_PAGES = True
 ADMINLTE2_INCLUDE_ADMIN_NAV_ON_MAIN_PAGES = True
+ADMINLTE2_ADMIN_INDEX_USE_APP_LIST = True
