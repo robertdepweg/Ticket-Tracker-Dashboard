@@ -1,0 +1,19 @@
+<li
+  {% if active %}
+    class="active"
+  {% endif %}
+>
+  {% if link %}
+    <a href="{{ link }}">
+      {% if icon %}
+        <i class="{{ icon }}"></i>
+      {% endif %}
+      {{ text }}
+    </a>
+  {% else %}
+    {% if icon %}
+      <i class="{{ icon }}"></i>
+    {% endif %}
+    {{ text }}
+  {% endif %}
+</li>

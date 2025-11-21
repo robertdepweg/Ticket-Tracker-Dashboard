@@ -12,7 +12,46 @@ Projects
 in the system.
 {% endblock page_description %}
 
+{% block breadcrumbs %}
+  <ol class="breadcrumb">
+    {% url "project_list" as project_link %}
+    {% include "partials/_breadcrumb.html" with link=project_list icon="fa fa-dashboard" text="Home" %}
+  </ol>
+{% endblock breadcrumbs %}
+
 {% block content %}
-<h1>Projects</h1>
+  <div class="row">
+    <div class="col-md-12">
+      <a href="#" class="btn btn-success pull-right">
+        <i class="fa fa-plus"></i> New Project
+      </a>
+    </div>
+  </div>
+  <br>
+  {% for project in project_list %}
+    <div class="box box-solid box-primary">
+      <div class="box-header with-border">
+        <h3 class="box-title">{{ project.name }}</h3>
+      </div>
+      <div class="box-body">
+        <div class="row">
+          <div class="col-md-3">
+            <a href="#" class="btn btn-primary btn-block">View Project Details</a>
+            <br>
+            <a href="#" class="btn btn-info btn-block">Update Project Details</a>
+          </div>
+          <div class="col-md-3">
+            {% include "partials/_info_box.html" with color="bg-blue" icon="fa fa-ticket" text="Open Tickets" number=project.open_tickets.count %}
+          </div>
+          <div class="col-md-3">
+            {% include "partials/_info_box.html" with color="bg-purple" icon="fa fa-ticket" text="Closed Tickets" number=project.closed_tickets.count %}
+          </div>
+          <div class="col-md-3">
+            {% include "partials/_info_box.html" with color="bg-aqua" icon="fa fa-user" text="Members" number=project.members.count %}
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
 {% endblock content %}
 
