@@ -1,0 +1,36 @@
+{% extends "adminlte2/base.html" %}
+
+{% block title %}
+{{ project.name }}
+{% endblock title %}
+
+{% block page_name %}
+{{ project.name }}
+{% endblock page_name %}
+
+{% block page_description %}
+Closed Tickets.
+{% endblock page_description %}
+
+{% block breadcrumbs %}
+  <ol class="breadcrumb">
+    {% url "project_list" as project_link %}
+    {% include "partials/_breadcrumb.html" with link=project_link icon="fa fa-dashboard" text="Home" %}
+    {% include "partials/_breadcrumb.html" with link=project_link icon="fa fa-archive" text="Projects" %}
+    {% include "partials/_breadcrumb.html" with link=project.get_absolute_url text=project.name %}
+    {% include "partials/_breadcrumb.html" with active=True icon="fa fa-ticket" text="Closed Tickets" %}
+  </ol>
+{% endblock breadcrumbs %}
+
+{% block content %}
+  <div class="row">
+    <div class="col-md-12">
+      <a href="{% url 'project_detail' project.pk %}" class="btn btn-primary">
+        <i class="fa fa-ticket"></i> View Open Tickets
+      </a>
+    </div>
+  </div>
+  <br>
+  {% include "partials/_ticket_box.html" with tickets=project.closed_tickets color="purple" priority="Closed" %}
+
+{% endblock content %}

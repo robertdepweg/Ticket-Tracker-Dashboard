@@ -22,7 +22,7 @@ in the system.
 {% block content %}
   <div class="row">
     <div class="col-md-12">
-      <a href="#" class="btn btn-success pull-right">
+      <a href="{% url 'project_create' %}" class="btn btn-success pull-right">
         <i class="fa fa-plus"></i> New Project
       </a>
     </div>
@@ -36,9 +36,9 @@ in the system.
       <div class="box-body">
         <div class="row">
           <div class="col-md-3">
-            <a href="#" class="btn btn-primary btn-block">View Project Details</a>
+            <a href="{% url 'project_detail' project.pk %}" class="btn btn-primary btn-block">View Project Details</a>
             <br>
-            <a href="#" class="btn btn-info btn-block">Update Project Details</a>
+            <a href="{% url 'project_update' project.pk %}" class="btn btn-info btn-block">Update Project Details</a>
           </div>
           <div class="col-md-3">
             {% include "partials/_info_box.html" with color="bg-blue" icon="fa fa-ticket" text="Open Tickets" number=project.open_tickets.count %}

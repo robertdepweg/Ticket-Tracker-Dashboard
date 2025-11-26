@@ -1,0 +1,46 @@
+{% extends "adminlte2/base.html" %}
+
+{% block title %}
+{{ project.name }}
+{% endblock title %}
+
+{% block page_name %}
+{{ project.name }}
+{% endblock page_name %}
+
+{% block page_description %}
+Open Tickets.
+{% endblock page_description %}
+
+{% block breadcrumbs %}
+  <ol class="breadcrumb">
+    {% url "project_list" as project_link %}
+    {% include "partials/_breadcrumb.html" with link=project_link icon="fa fa-dashboard" text="Home" %}
+    {% include "partials/_breadcrumb.html" with link=project_link icon="fa fa-archive" text="Projects" %}
+    {% include "partials/_breadcrumb.html" with link=project.get_absolute_url text=project.name %}
+    {% include "partials/_breadcrumb.html" with active=True icon="fa fa-ticket" text="Open Tickets" %}
+  </ol>
+{% endblock breadcrumbs %}
+
+{% block content %}
+  <div class="row">
+    <div class="col-md-12">
+      <a href="{% url 'project_detail_closed' project.pk %}" class="btn btn-purple">
+        <i class="fa fa-ticket"></i> View Closed Tickets
+      </a>
+      <a href="{% url 'ticket_create' project.pk %}" class="btn btn-success pull-right">
+        <i class="fa fa-plus"></i> New Ticket
+      </a>
+    </div>
+  </div>
+  <br>
+  {% include "partials/_ticket_box.html" with tickets=project.expedite_priority_tickets color="danger" priority="Expedite" %}
+
+  {% include "partials/_ticket_box.html" with tickets=project.high_priority_tickets color="warning" priority="High" %}
+
+  {% include "partials/_ticket_box.html" with tickets=project.medium_priority_tickets color="success" priority="Medium" %}
+  
+  {% include "partials/_ticket_box.html" with tickets=project.low_priority_tickets color="primary" priority="Low" %}
+  
+  {% include "partials/_ticket_box.html" with tickets=project.no_priority_tickets color="info" priority="No" %}
+{% endblock content %}

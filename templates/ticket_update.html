@@ -1,0 +1,29 @@
+{% extends "adminlte2/base.html" %}
+
+{% block title %}
+Tickets - Update
+{% endblock title %}
+
+{% block page_name %}
+Update Ticket
+{% endblock page_name %}
+
+{% block page_description %}
+for {{ project.name }}
+{% endblock page_description %}
+
+{% block breadcrumbs %}
+  <ol class="breadcrumb">
+    {% url "project_list" as project_link %}
+    {% include "partials/_breadcrumb.html" with link=project_link icon="fa fa-dashboard" text="Home" %}
+    {% include "partials/_breadcrumb.html" with link=project_link icon="fa fa-archive" text="Projects" %}
+    {% include "partials/_breadcrumb.html" with link=project.get_absolute_url text=project.name %}
+    {% include "partials/_breadcrumb.html" with link=project.get_absolute_url icon="fa fa-ticket" text="Open Tickets" %}
+    {% include "partials/_breadcrumb.html" with link=project.get_absolute_url text=ticket.name %}
+    {% include "partials/_breadcrumb.html" with active=True text="Edit" %}
+  </ol>
+{% endblock breadcrumbs %}
+
+{% block content %}
+  {% include "partials/_box_form.html" with title="Update Ticket" btn_class="btn-success" btn_text="Save" %}
+{% endblock content %}
